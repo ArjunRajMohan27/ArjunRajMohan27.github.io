@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV Terbaru — Arjun Raj Mohan (Updated 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --border: #cbd5e1;
+      --line: #e2e8f0;
+      --bg: #eef2f6;
+      --paper: #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 0 48px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.48;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.94);
+      color: #f8fafc;
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 10px 20px;
+    }
+
+    .toolbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tb-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .tb-btn:hover { background: rgba(255,255,255,0.18); }
+
+    .tb-btn.primary {
+      background: #38bdf8;
+      border-color: #38bdf8;
+      color: #0b1120;
+      font-weight: 700;
+    }
+
+    .tb-btn.primary:hover { background: #7dd3fc; }
+
+    .tb-btn.active {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .review-banner {
+      max-width: 820px;
+      margin: 18px auto 0;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .review-banner strong { color: #92400e; }
+
+    /* Paper Sheet (A4 proportions) */
+    .sheet {
+      width: 210mm;
+      max-width: calc(100% - 24px);
+      min-height: 297mm;
+      margin: 18px auto 0;
+      background: var(--paper);
+      padding: 16mm 16mm 15mm;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.14);
+      border-radius: 6px;
+    }
+
+    .sheet[contenteditable="true"] {
+      outline: 2px dashed #f59e0b;
+      outline-offset: 4px;
+    }
+
+    /* Header */
+    .cv-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 18px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2.5px solid var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .cv-name {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .cv-tagline {
+      margin: 4px 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .cv-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      font-size: 11.4px;
+      color: var(--ink-2);
+    }
+
+    .cv-contacts a {
+      color: var(--ink-2);
+      text-decoration: none;
+    }
+
+    .cv-contacts a:hover { color: var(--accent); text-decoration: underline; }
+
+    .cv-photo {
+      width: 78px;
+      height: 88px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .cv-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Sections */
+    .cv-section { margin-bottom: 13px; }
+    .cv-section:last-child { margin-bottom: 0; }
+
+    .cv-sec-title {
+      margin: 0 0 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1.2px solid var(--line);
+      padding-bottom: 3px;
+    }
+
+    .cv-summary {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 12.1px;
+      text-align: justify;
+    }
+
+    /* Entry rows */
+    .entry {
+      margin-bottom: 9px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .entry-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-date {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+      white-space: nowrap;
+    }
+
+    .entry-sub {
+      font-size: 11.8px;
+      font-weight: 600;
+      color: var(--ink-2);
+      margin-top: 1px;
+    }
+
+    .entry-sub span.meta {
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .entry-badge {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9.5px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      vertical-align: middle;
+    }
+
+    .entry-badge.new {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    ul.cv-list {
+      margin: 3px 0 0;
+      padding-left: 16px;
+      color: var(--ink-2);
+      font-size: 11.7px;
+    }
+
+    ul.cv-list li { margin-bottom: 2px; }
+
+    /* Two-column bottom grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .skill-row {
+      margin-bottom: 5px;
+      font-size: 11.5px;
+      color: var(--ink-2);
+    }
+    .skill-row strong { color: var(--ink); }
+
+    .cert-item {
+      margin-bottom: 5px;
+      font-size: 11.3px;
+      color: var(--ink-2);
+      break-inside: avoid;
+    }
+    .cert-item strong { color: var(--ink); }
+    .cert-item .cid {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Compact project grid */
+    .proj-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 14px;
+    }
+
+    .proj-mini {
+      font-size: 11.4px;
+      color: var(--ink-2);
+      break-inside: avoid;
+    }
+    .proj-mini strong { color: var(--ink); }
+
+    @media (max-width: 720px) {
+      .sheet { padding: 20px 18px; }
+      .cv-header { grid-template-columns: 1fr; }
+      .cv-photo { display: none; }
+      .two-col, .proj-mini-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print styling — crisp A4 PDF */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 11mm;
+      }
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar, .review-banner {
+        display: none !important;
+      }
+      .sheet {
+        width: 100%;
+        max-width: 100%;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        outline: none !important;
+      }
+      .entry-badge.new {
+        background: #f1f5f9 !important;
+        color: #334155 !important;
+      }
+      a { color: inherit !important; text-decoration: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Non-printing Toolbar -->
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-left">
+        <a href="index.html" class="tb-btn">← Kembali ke Portofolio</a>
+      </div>
+      <div class="toolbar-right">
+        <button type="button" class="tb-btn" id="toggleLang">EN</button>
+        <button type="button" class="tb-btn" id="toggleEdit">Mode Edit Teks</button>
+        <button type="button" class="tb-btn primary" onclick="window.print()">🖨 Cetak / Simpan PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable A4 Resume Sheet -->
+  <main class="sheet" id="cvSheet">
+    <header class="cv-header">
+      <div>
+        <h1 class="cv-name">Arjun Raj Mohan</h1>
+        <div class="cv-tagline" data-lang="tagline">Mahasiswa Sistem Telekomunikasi · Digitalisasi Operasional Web, Jaringan &amp; IoT</div>
+        <div class="cv-contacts">
+          <span>Dusun Margamulya, Kec. Ciasem, Kab. Subang</span>
+          <span>0838-2093-3669</span>
+          <a href="mailto:arjunnrajmohan36@gmail.com">arjunnrajmohan36@gmail.com</a>
+          <a href="https://www.linkedin.com/in/arjunraj-mohan-a92693294/" target="_blank" rel="noopener">linkedin.com/in/arjunraj-mohan-a92693294</a>
+          <span>IG: @Arjunnrjhn27</span>
+        </div>
+      </div>
+      <div class="cv-photo" title="Arjun Raj Mohan">
+        <img src="assets/arjun-profile.jpg" alt="Foto Arjun Raj Mohan" />
+      </div>
+    </header>
+
+    <!-- Summary -->
+    <section class="cv-section">
+      <h2 class="cv-sec-title" data-lang="secSummary">Ringkasan Profil</h2>
+      <p class="cv-summary" data-lang="summary">
+        Mahasiswa aktif Program Studi Sistem Telekomunikasi di Universitas Pendidikan Indonesia (UPI) Kampus Purwakarta (NIM 2300493), lulusan SMK Pertiwi Sukamandi. Berpengalaman magang di PT PLN (Persero) UP3 Purwakarta (digitalisasi operasional berbasis web dengan Google Apps Script) dan PT Telkom Indonesia (pemeliharaan infrastruktur jaringan STO &amp; administrasi layanan Indibiz, predikat Sangat Baik), serta aktif memimpin Departemen P2M HMST. Disiplin, adaptif, teliti dalam dokumentasi teknis, dan mampu bekerja secara mandiri maupun dalam tim.
+      </p>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="cv-section">
+      <h2 class="cv-sec-title" data-lang="secWork">Pengalaman Kerja &amp; Magang</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            PT PLN (Persero) UP3 Purwakarta
+            
+          </div>
+          <div class="entry-date" data-lang="plnDate">Juli 2026 – Desember 2026</div>
+        </div>
+        <div class="entry-sub">
+          <span data-lang="plnRole">Magang — Digitalisasi Operasional &amp; Pengembangan Aplikasi Web</span>
+          <span class="meta"> · UP3 Purwakarta / ULP Purwakarta Kota</span>
+        </div>
+        <ul class="cv-list" data-lang="plnBullets">
+          <li>Mengembangkan <strong>Aplikasi Web Single-Line Diagram (SLD) ULP Purwakarta</strong> berbasis SVG (Google Apps Script) untuk 15 penyulang distribusi 20 kV dan 2.438 entri indeks pencarian gardu/kabel, dilengkapi mode edit interaktif, backup otomatis, log perubahan, dan ekspor PDF/Visio (.vsdx).</li>
+          <li>Membangun <strong>Sistem Lembur Petugas Lapangan (SPKL)</strong> berarsitektur modular dengan autentikasi token 6 jam (SHA-256 + salt), unggah 2 foto bukti (kompres otomatis), tanda tangan digital 3 pejabat, serta cetak SPKL dan rekap lembur A4 otomatis.</li>
+          <li>Mendigitalisasi <strong>Formulir Berita Acara (BA) Analisa Trafo Rusak</strong> (26 pertanyaan YA/TDK, 7 kategori penyebab, 4 tingkat kerusakan, referensi SPLN 64:1985) menjadi PDF A4 resmi dengan riwayat pencarian dan mode edit tanpa file ganda.</li>
+          <li>Mengembangkan aplikasi <strong>Invoice Pekerjaan Pihak Ketiga (PPK)</strong> (penomoran RAB otomatis, terbilang, PPN/materai, PDF Drive) serta <strong>Dashboard 4DX &amp; Generator Laporan WhatsApp</strong> terjadwal (Pagi/Siang/Sore) bergaya database dengan rekap mingguan otomatis.</li>
+          <li>Menyusun buku panduan pengguna (manual book PDF hingga 24 halaman) dan materi presentasi dwibahasa (ID/EN) untuk operasional unit.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">
+            PT Telkom Indonesia (Persero) Tbk
+            <span class="entry-badge" data-lang="badgeVeryGood">Predikat: Sangat Baik</span>
+          </div>
+          <div class="entry-date" data-lang="telkomDate">26 Januari 2026 – 26 Juli 2026</div>
+        </div>
+        <div class="entry-sub">
+          <span data-lang="telkomRole">Praktik Kerja Lapangan (PKL) — STO / Server Room &amp; Operasional</span>
+          <span class="meta"> · Witel Bekasi Karawang, Office Area Purwakarta</span>
+        </div>
+        <ul class="cv-list" data-lang="telkomBullets">
+          <li>Berpartisipasi dalam pengelolaan dan pemeliharaan infrastruktur jaringan serta perangkat keras di divisi STO (Sentral Telepon Otomat) / Server Room.</li>
+          <li>Mendukung administrasi operasional harian, meliputi input data order baru layanan Indibiz dan verifikasi tagihan pelanggan.</li>
+          <li>Lulus PKL dengan predikat penilaian “Sangat Baik” (No. Sertifikat: C.TEL.080/PD.000/R2W-2G10000/2026).</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Organization -->
+    <section class="cv-section">
+      <h2 class="cv-sec-title" data-lang="secOrg">Pengalaman Organisasi</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">HMST (Himpunan Mahasiswa Sistem Telekomunikasi) — UPI Kampus Purwakarta</div>
+          <div class="entry-date" data-lang="hmstHeadDate">Desember 2024 – Desember 2025</div>
+        </div>
+        <div class="entry-sub" data-lang="hmstHeadRole">Kepala Departemen P2M (Pengabdian pada Masyarakat)</div>
+        <ul class="cv-list" data-lang="hmstHeadBullets">
+          <li>Memimpin dan mengelola seluruh program pengabdian masyarakat, mulai dari perencanaan strategis hingga koordinasi tim staf.</li>
+          <li>Membangun kemitraan strategis dengan komunitas lokal, instansi desa, dan lembaga terkait untuk keberhasilan program.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <div class="entry-title">HMST — Program Bina Desa Edisi SINGGAH 2024</div>
+          <div class="entry-date" data-lang="hmstStaffDate">Januari 2024 – November 2024</div>
+        </div>
+        <div class="entry-sub" data-lang="hmstStaffRole">Staff Departemen P2M &amp; Wakil Ketua Program Bina Desa SINGGAH 2024</div>
+        <ul class="cv-list" data-lang="hmstStaffBullets">
+          <li>Terlibat dalam perencanaan, pelaksanaan, dan evaluasi dampak program pengabdian masyarakat berbasis teknologi di desa binaan.</li>
+          <li>Mengoordinasikan tim lapangan, penyusunan program kerja, serta hubungan komunikasi dengan mitra eksternal.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Education -->
+    <section class="cv-section">
+      <h2 class="cv-sec-title" data-lang="secEdu">Pendidikan</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Universitas Pendidikan Indonesia (UPI) Kampus Purwakarta</div>
+          <div class="entry-date" data-lang="upiDate">Sep 2023 – Sekarang</div>
+        </div>
+        <div class="entry-sub" data-lang="upiDeg">S1 Sistem Telekomunikasi (Mahasiswa Aktif · NIM 2300493)</div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">SMK Pertiwi Sukamandi</div>
+          <div class="entry-date" data-lang="smkDate">Lulus 2023</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic & Technical Projects -->
+    <section class="cv-section">
+      <h2 class="cv-sec-title" data-lang="secProj">Proyek Akademik &amp; Laboratorium Pilihan</h2>
+      <div class="proj-mini-grid" data-lang="projGrid">
+        <div class="proj-mini"><strong>Analisis Load Balancing SDN (2025):</strong> Simulasi Mininet &amp; Ryu controller (topologi Star, 1 client–4 server) membandingkan Round Robin, Random, dan tanpa LB; Round Robin paling stabil.</div>
+        <div class="proj-mini"><strong>Automatic Cat Feeder IoT (2025):</strong> Prototipe ESP8266, RTC DS3231, HC-SR04, motor servo &amp; Blynk Cloud untuk penjadwalan makan, kontrol jarak jauh, dan monitoring real-time.</div>
+        <div class="proj-mini"><strong>Komunikasi Optik &amp; FTTH (2025):</strong> 4 praktik terminasi (fast connector, fusion splicer, OTB, ODP–roset) serta uji redaman &amp; kontinuitas menggunakan OPM, HLS, dan VFL.</div>
+        <div class="proj-mini"><strong>Praktikum Elektronika Dasar (2024):</strong> Analisis sinyal (osiloskop 1–2,8 kHz), Hukum Ohm, rangkaian RC (2200 µF/30 kΩ), dan Running-LED sekuensial IC 555 + IC 4017.</div>
+      </div>
+    </section>
+
+    <!-- Skills & Certificates side-by-side -->
+    <div class="two-col">
+      <section class="cv-section">
+        <h2 class="cv-sec-title" data-lang="secSkills">Keahlian Teknis &amp; Soft Skills</h2>
+        <div class="skill-row"><strong data-lang="skWeb">Web &amp; Otomasi:</strong> Google Apps Script, HTML, CSS, JavaScript, SVG, Google Sheets Database, Google Drive, Ekspor PDF/Visio.</div>
+        <div class="skill-row"><strong data-lang="skNet">Telekomunikasi &amp; Jaringan:</strong> OSI Layer, TCP/IP, Cisco Packet Tracer, SDN (Mininet &amp; Ryu), FTTH / Fusion Splicing, OPM/HLS/VFL, STO/Server Room.</div>
+        <div class="skill-row"><strong data-lang="skIot">IoT &amp; Elektronika:</strong> NodeMCU ESP8266, Arduino IDE (C/C++), Blynk Cloud, Fritzing, Osiloskop, Function Generator, Multimeter Digital.</div>
+        <div class="skill-row"><strong data-lang="skData">Data, AI &amp; Tools:</strong> Python (dasar &amp; pandas), SQL (dasar), Google Colab, Microsoft Fabric (intro), Azure AI Foundry (intro), Microsoft Office, Google Tools.</div>
+        <div class="skill-row"><strong data-lang="skSoft">Soft Skills:</strong> Disiplin, bertanggung jawab, dokumentasi teknis, kepemimpinan tim, pemecahan masalah.</div>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="cv-sec-title" data-lang="secCerts">Sertifikasi &amp; Pelatihan</h2>
+        <div class="cert-item"><strong>PKL — PT Telkom Indonesia (Persero) Tbk</strong> (Sangat Baik, Jan–Jul 2026) <span class="cid">No. C.TEL.080/PD.000/R2W-2G10000/2026</span></div>
+        <div class="cert-item"><strong>Memulai Pemrograman dengan Python</strong> — Dicoding (60 jam, Mar 2026) <span class="cid">ID: 98XW04VNLXM3</span></div>
+        <div class="cert-item"><strong>Membangun Aplikasi Gen AI dengan Microsoft Azure</strong> — Dicoding × Microsoft (8 jam, Feb 2026) <span class="cid">ID: EYX4Q2KY6PDL</span></div>
+        <div class="cert-item"><strong>Belajar Penerapan Data Science dengan Microsoft Fabric</strong> — Dicoding × Microsoft (6 jam, Feb 2026) <span class="cid">ID: GRX5WLKNKZ0M</span></div>
+        <div class="cert-item"><strong>Webinar Series #108: Web x AI</strong> — Dunia Coding (2 jam, Okt 2025)</div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const sheet = document.getElementById("cvSheet");
+      const toggleEdit = document.getElementById("toggleEdit");
+      const toggleLang = document.getElementById("toggleLang");
+      let editing = false;
+      let lang = "id";
+
+      const translations = {
+        en: {
+          tagline: "Telecommunication Systems Undergraduate · Web Digitalization, Networking & IoT",
+          secSummary: "Profile Summary",
+          summary: "Active Telecommunication Systems undergraduate at Universitas Pendidikan Indonesia (UPI) Purwakarta Campus (ID 2300493) and SMK Pertiwi Sukamandi graduate. Experienced intern at PT PLN (Persero) UP3 Purwakarta (Google Apps Script operational digitalization) and PT Telkom Indonesia (STO network hardware support & Indibiz admin, rated Very Good), and former Head of Community Service (P2M) at HMST. Disciplined, adaptable, thorough in technical documentation, and effective both independently and in teams.",
+          secWork: "Work & Internship Experience",
+          plnDate: "July 2026 – December 2026",
+          plnRole: "Intern — Operational Digitalization & Web Application Development",
+          plnBullets: `<li>Built the SVG-based <strong>Single-Line Diagram (SLD) ULP Purwakarta</strong> web app (Google Apps Script) covering 15 feeders (20 kV) and 2,438 search index entries with live editing, automatic Drive backups, change logs, and PDF/Visio (.vsdx) export.</li>
+            <li>Developed the modular <strong>Field Technician Overtime System (SPKL)</strong> with 6-hour token auth (SHA-256 + salt), dual compressed evidence photo uploads, 3 digital signature slots, and print-ready A4 SPKL/recap sheets.</li>
+            <li>Digitalized the <strong>Damaged Transformer Analysis Report (BA)</strong> (26 YES/NO checks, 7 fault categories, 4 severity levels, SPLN 64:1985 reference) into official A4 PDFs with searchable centralized history and in-place editing.</li>
+            <li>Created the <strong>Third-Party Work (PPK) Invoice</strong> app (auto RAB numbering, Indonesian number-to-words, VAT/stamp duty, Drive PDF) and the database-style <strong>4DX Daily Input &amp; Scheduled WhatsApp Report Generator</strong>.</li>
+            <li>Authored comprehensive user manuals (PDF, up to 24 pages) and bilingual (ID/EN) presentation decks for unit handover.</li>`,
+          badgeVeryGood: "Rating: Very Good",
+          telkomDate: "Jan 26, 2026 – Jul 26, 2026",
+          telkomRole: "Fieldwork Intern (PKL) — STO / Server Room & Operations",
+          telkomBullets: `<li>Assisted in managing and maintaining network infrastructure and hardware within the STO (Automatic Telephone Exchange) / Server Room division.</li>
+            <li>Supported daily operational administration including new Indibiz service order entry and customer billing verification.</li>
+            <li>Completed internship with a “Sangat Baik” (Very Good) evaluation (Cert. No. C.TEL.080/PD.000/R2W-2G10000/2026).</li>`,
+          secOrg: "Organizational Experience",
+          hmstHeadDate: "December 2024 – December 2025",
+          hmstHeadRole: "Head of Community Service Department (P2M)",
+          hmstHeadBullets: `<li>Led and managed all department community outreach programs from strategic planning to staff coordination.</li>
+            <li>Built partnerships with local communities, village authorities, and partner institutions.</li>`,
+          hmstStaffDate: "January 2024 – November 2024",
+          hmstStaffRole: "P2M Department Staff & Vice Chair of Bina Desa SINGGAH 2024",
+          hmstStaffBullets: `<li>Planned, executed, and evaluated impact of technology-driven community service programs in a partner village.</li>
+            <li>Coordinated field teams, drafted work plans, and maintained external partner communications.</li>`,
+          secEdu: "Education",
+          upiDate: "Sep 2023 – Present",
+          upiDeg: "B.S. in Telecommunication Systems (Ongoing · ID 2300493)",
+          smkDate: "Graduated 2023",
+          secProj: "Selected Academic & Lab Projects",
+          projGrid: `<div class="proj-mini"><strong>SDN Load Balancing Analysis (2025):</strong> Mininet &amp; Ryu controller Star-topology benchmark comparing Round Robin, Random, and No LB; Round Robin performed most stably.</div>
+            <div class="proj-mini"><strong>IoT Automatic Cat Feeder (2025):</strong> ESP8266, DS3231 RTC, HC-SR04, servo &amp; Blynk Cloud prototype with scheduling, remote control, and real-time level monitoring.</div>
+            <div class="proj-mini"><strong>Optical Comm &amp; FTTH Labs (2025):</strong> 4 termination labs (fast connector, fusion splicer, OTB, ODP–rosette) plus loss/continuity tests using OPM, HLS, and VFL.</div>
+            <div class="proj-mini"><strong>Basic Electronics Lab (2024):</strong> Signal analysis (oscilloscope 1–2.8 kHz), Ohm's Law, RC charging curve (2200 µF/30 kΩ), and IC 555 + 4017 Running-LED circuit.</div>`,
+          secSkills: "Technical & Soft Skills",
+          skWeb: "Web & Automation:",
+          skNet: "Telecom & Networking:",
+          skIot: "IoT & Electronics:",
+          skData: "Data, AI & Tools:",
+          skSoft: "Soft Skills:",
+          secCerts: "Certificates & Training"
+        }
+      };
+
+      const originals = {};
+      document.querySelectorAll("[data-lang]").forEach((el) => {
+        originals[el.getAttribute("data-lang")] = el.innerHTML;
+      });
+
+      toggleLang.addEventListener("click", () => {
+        lang = lang === "id" ? "en" : "id";
+        toggleLang.textContent = lang === "id" ? "EN" : "ID";
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach((el) => {
+          const k = el.getAttribute("data-lang");
+          el.innerHTML = lang === "id" ? originals[k] : (translations.en[k] || originals[k]);
+        });
+      });
+
+      toggleEdit.addEventListener("click", () => {
+        editing = !editing;
+        sheet.setAttribute("contenteditable", editing ? "true" : "false");
+        toggleEdit.classList.toggle("active", editing);
+        toggleEdit.textContent = editing ? "✓ Selesai Edit" : "Mode Edit Teks";
+      });
+    })();
+  </script>
+</body>
+</html>
